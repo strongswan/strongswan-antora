@@ -956,9 +956,9 @@ smart card support, add <code><strong>--enable-pkcs11</strong></code>.</p>
 <div class="listingblock">
 <div class="content">
 <pre># get the strongSwan tarball
-wget https://download.strongswan.org/strongswan-5.x.x.tar.bz2
-tar xf strongswan-5.x.x.tar.bz2
-cd strongswan-5.x.x
+wget https://download.strongswan.org/strongswan-x.x.x.tar.bz2
+tar xf strongswan-x.x.x.tar.bz2
+cd strongswan-x.x.x
 
 # build strongSwan with OpenSSL/NM backend
 ./configure --sysconfdir=/etc --prefix=/usr --libexecdir=/usr/lib \
@@ -989,9 +989,9 @@ additionally install <code>libnma-gtk4-dev</code> and <code>libgtk-4-dev</code> 
 <div class="listingblock">
 <div class="content">
 <pre># get the NetworkManager strongSwan plugin as a tarball
-wget https://download.strongswan.org/NetworkManager/NetworkManager-strongswan-1.x.x.tar.bz2
-tar xf NetworkManager-strongswan-1.x.x.tar.bz2
-cd NetworkManager-strongswan-1.x.x
+wget https://download.strongswan.org/NetworkManager/NetworkManager-strongswan-x.x.x.tar.bz2
+tar xf NetworkManager-strongswan-x.x.x.tar.bz2
+cd NetworkManager-strongswan-x.x.x
 
 # build the NetworkManager strongSwan plugin
 # (if you changed prefix/libexecdir above, set --with-charon=/path/to/charon-nm)
@@ -1030,14 +1030,26 @@ NM-applet &#8594; VPN Connections &#8594; Your Connection in older releases)</p>
 </ul>
 </div>
 <div class="paragraph">
-<p>As you can see there is no subnet configuration for the tunnel. We let the server
-administration choose the subnet(s); the client always proposes <code>0.0.0.0/0,::/0</code>
-as remote traffic selector and the server narrows that down to the
-configured subnet(s).</p>
+<p>As you can see, there is no subnet configuration for the tunnel necessary. We
+let the server administration choose the subnet(s); the client always
+proposes <code>0.0.0.0/0,::/0</code> as remote traffic selector and the server narrows that
+down to the configured subnet(s). However, traffic selectors can optionally be
+configured since <a href="https://github.com/strongswan/strongswan/releases/tag/6.0.1">version 6.0.1</a> and NetworkManager-strongswan 1.6.2 (the remote
+traffic selectors could be configured via <code>nmcli</code> since version 5.9.0).</p>
 </div>
 <div class="paragraph">
 <p>If you use public key-based authentication, please store your certificate and
 private key in separate files.</p>
+</div>
+<div class="paragraph">
+<p>To prevent NetworkManager from terminating the VPN connection when network
+connectivity changes or is interrupted/suspended, the following command may be
+used since version <a href="https://github.com/strongswan/strongswan/releases/tag/6.0.2">version 6.0.2</a>:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>nmcli connection modify &lt;connection name&gt; vpn.persistent yes</pre>
+</div>
 </div>
 <div class="paragraph">
 <p>Many of the global <a href="../daemons/charon.html" class="xref page"><code><strong>charon</strong></code></a>-specific configuration
