@@ -21,7 +21,7 @@ const inlineVersionMacro = (context, prefix) => {
 		this.process((parent, target, attrs) => {
 			const text = attrs.linkText || `${prefix} ${target}`;
 			if (versionCompare(target, "5.9.2") > 0) {
-				return text;
+				return this.createInline(parent, 'quoted', text);
 			}
 			const url = `https://github.com/strongswan/strongswan/releases/tag/${target}`;
 			return this.createInline(parent, 'anchor', text, {
