@@ -38,7 +38,7 @@
   </nav>
 </header>
 <div class="body">
-<div class="nav-container" data-component="docs" data-version="6.1">
+<div class="nav-container" data-component="docs" data-version="6.2">
   <aside class="nav">
     <div class="panels">
 <div class="nav-panel-menu is-active" data-panel="menu">
@@ -49,7 +49,7 @@
   <li class="nav-item" data-depth="0">
 <ul class="nav-list">
   <li class="nav-item" data-depth="1">
-    <a class="nav-link" href="../news/whatsNew.html">What&#8217;s New in strongSwan 6.1</a>
+    <a class="nav-link" href="../news/whatsNew.html">What&#8217;s New in strongSwan 6.2</a>
   </li>
   <li class="nav-item" data-depth="1">
     <a class="nav-link" href="../howtos/introduction.html">Introduction to strongSwan</a>
@@ -443,6 +443,9 @@
     <a class="nav-link" href="../pki/pkiAcert.html">pki --acert</a>
   </li>
   <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pki/pkiBundle.html">pki --bundle</a>
+  </li>
+  <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../pki/pkiDn.html">pki --dn</a>
   </li>
   <li class="nav-item" data-depth="2">
@@ -806,14 +809,17 @@
 <div class="nav-panel-explore" data-panel="explore">
   <div class="context">
     <span class="title">strongSwan Docs</span>
-    <span class="version">6.1</span>
+    <span class="version">6.2</span>
   </div>
   <ul class="components">
     <li class="component is-current">
       <div class="title"><a href="../index.html">strongSwan Docs</a></div>
       <ul class="versions">
         <li class="version is-current is-latest">
-          <a href="../index.html">6.1</a>
+          <a href="../index.html">6.2</a>
+        </li>
+        <li class="version">
+          <a href="../../6.1/index.html">6.1</a>
         </li>
         <li class="version">
           <a href="../../6.0/index.html">6.0</a>
@@ -841,9 +847,10 @@
   </ul>
 </nav>
 <div class="page-versions">
-  <button class="version-menu-toggle" title="Show other versions of page">6.1</button>
+  <button class="version-menu-toggle" title="Show other versions of page">6.2</button>
   <div class="version-menu">
-    <a class="version is-current" href="swanctlConf.html">6.1</a>
+    <a class="version is-current" href="swanctlConf.html">6.2</a>
+    <a class="version" href="../../6.1/swanctl/swanctlConf.html">6.1</a>
     <a class="version" href="../../6.0/swanctl/swanctlConf.html">6.0</a>
     <a class="version" href="../../5.9/swanctl/swanctlConf.html">5.9</a>
   </div>
@@ -1459,15 +1466,20 @@ a single authentication round, only, the`&lt;suffix&gt;` may be omitted.</p>
  For example with <code><strong>ike:pubkey-sha384-sha256</strong></code>, a public key signature scheme
  with either SHA-384 or SHA-256 would get used for authentication, in that order
  and depending on the hash algorithms supported by the peer. If no specific hash
- algorithms are configured, the default is to prefer an algorithm that matches or
- exceeds the strength of the signature key. If no constraints with <code><strong>ike:</strong></code> prefix
- are configured, any signature scheme constraint (without <code><strong>ike:</strong></code> prefix) will
- also apply to IKEv2 authentication, unless this is disabled in
- <a href="../config/strongswanConf.html" class="xref page"><code><strong>strongswan.conf</strong></code></a>. To use <code>RSASSA-PSS</code>
- signatures use <code><strong>rsa/pss</strong></code> instead of <code><strong>pubkey</strong></code> or <code><strong>rsa</strong></code> as e.g. in
- <code><strong>ike:rsa/pss-sha256</strong></code>. If <code><strong>pubkey</strong></code> or <code><strong>rsa</strong></code> constraints are configured,
- <code>RSASSA-PSS</code> signatures will only be used if enabled in
- <a href="../config/strongswanConf.html" class="xref page"><code><strong>strongswan.conf</strong></code></a>. [<code>pubkey</code>]</p></td>
+ algorithms are configured this way, the default is to prefer an algorithm that
+ matches or exceeds the strength of the signature key. If no signature constraints
+ with <code><strong>ike:</strong></code> prefix are configured, any signature scheme constraint (without
+ <code><strong>ike:</strong></code> prefix) will also apply to IKEv2 authentication, unless this is disabled
+ in <a href="../config/strongswanConf.html#_charon_signature_authentication_constraints" class="xref page"><code><strong>strongswan.conf</strong></code></a>.
+<br>
+ This applies similarly to ECDSA curve constraints since <a href="https://github.com/strongswan/strongswan/releases/tag/6.2.0">version 6.2.0</a>. If
+ IKE-specific curve constraints are found and no certificate is explicitly
+ configured, the curves will be used to select a suitable ECDSA private key.
+<br>
+ To use <code>RSASSA-PSS</code> signatures, use <code><strong>rsa/pss</strong></code> instead of <code><strong>pubkey</strong></code> or <code><strong>rsa</strong></code>
+ as e.g. in <code><strong>ike:rsa/pss-sha256</strong></code>. If <code><strong>pubkey</strong></code> or <code><strong>rsa</strong></code> constraints are
+ configured, <code>RSASSA-PSS</code> signatures will only be used if enabled in
+ <a href="../config/strongswanConf.html#_charon_rsa_pss" class="xref page"><code><strong>strongswan.conf</strong></code></a>. [<code>pubkey</code>]</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_connections_conn_local_id"></a><a href="#_connections_conn_local_id"> </a>id</p></td>
@@ -1504,6 +1516,8 @@ a single authentication round, only, the`&lt;suffix&gt;` may be omitted.</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Comma-separated list of certificate candidates to use for authentication. The
  certificates may use a relative path from the
  <a href="swanctlDir.html" class="xref page"><code><strong>swanctl/x509</strong></code></a> directory or an absolute path.
+ Be aware that only the first end entity certificate (or first certificate
+ before <a href="https://github.com/strongswan/strongswan/releases/tag/6.2.0">version 6.2.0</a>) is loaded from a PEM-encoded certificate bundle.
  The certificate used for authentication is selected based on the received
  certificate request payloads. If no appropriate CA can be located, the first
  certificate is used</p></td>
@@ -1519,8 +1533,9 @@ a single authentication round, only, the`&lt;suffix&gt;` may be omitted.</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_connections_conn_local_certsuffix_file"></a><a href="#_connections_conn_local_certsuffix_file"> </a>cert&lt;suffix&gt;.file</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Absolute path to the certificate to load. Passed as-is to the daemon, so it must
- be readable by it. Configure either <code><strong>file</strong></code> or <code><strong>handle</strong></code> but not both in one
- section</p></td>
+ be readable by it. Be aware that only the first end entity certificate (or
+ first certificate before <a href="https://github.com/strongswan/strongswan/releases/tag/6.2.0">version 6.2.0</a>) is loaded from a PEM-encoded certificate
+ bundle. Configure either <code><strong>file</strong></code> or <code><strong>handle</strong></code> but not both in one section</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_connections_conn_local_certsuffix_handle"></a><a href="#_connections_conn_local_certsuffix_handle"> </a>cert&lt;suffix&gt;.handle</p></td>
@@ -1589,23 +1604,48 @@ To define a single authentication round, only, the <code>&lt;suffix&gt;</code> m
  in the <a href="#_connections_conn_local"><code><strong>local</strong></code></a> section about the details of
  supported mechanisms.
 <br>
- Since version 5.4.0, to require a trust chain public key strength for the remote
- side, specify the key type followed by the minimum strength in bits (e.g.
- <code><strong>ecdsa-384</strong></code> or <code><strong>rsa-2048-ecdsa-256</strong></code>). To limit the acceptable set of hashing
- algorithms for trust chain validation, append hash algorithms to <code><strong>pubkey</strong></code> or a
- key strength definition (e.g. <code><strong>pubkey-sha256-sha512</strong></code>,
- <code><strong>rsa-2048-sha256-sha384-sha512</strong></code> or <code><strong>rsa-2048-sha256-ecdsa-256-sha256-sha384</strong></code>).
- Unless disabled in <a href="../config/strongswanConf.html" class="xref page"><code><strong>strongswan.conf</strong></code></a> or if
- explicit IKEv2 signature constraints are configured, such key types and hash
- algorithms are also applied as constraints against IKEv2 signature authentication
- schemes used by the remote side.
+ Since version 5.4.0, to require specific signature schemes in the trust chain
+ for the remote side, specify the key type followed by one or more accepted hash
+ algorithms (e.g. <code><strong>pubkey-sha256-sha512</strong></code> or <code><strong>ecdsa-sha384</strong></code>). For EdDSA,
+ ML-DSA and composite keys, use <code><strong>identity</strong></code> as hash algorithm (e.g.
+ <code><strong>ed25519-identity</strong></code>, <code><strong>mldsa87-identity</strong></code>, <code><strong>mldsa65+ed25519-identity</strong></code> or
+ <code><strong>MLDSA87_ED448-identity</strong></code>). See <a href="../pki/pkiGen.html#_composite_key_types" class="xref page"><code><strong>pki --gen</strong></code></a>
+ for a list of composite key types supported since <a href="https://github.com/strongswan/strongswan/releases/tag/6.2.0">version 6.2.0</a>.
 <br>
- To require <code>RSASSA-PSS</code> signatures use <code><strong>rsa/pss</strong></code> instead of <code><strong>pubkey</strong></code>
+ To require a specific public key strength for RSA or ECDSA, specify the key type
+ followed by the minimum strength in bits (e.g.<code><strong>ecdsa-384</strong></code> or <code><strong>rsa-2048-ecdsa-256</strong></code>).
+ Note that this does <strong>not enforce</strong> the key type/signature scheme if no hash algorithm
+ is specified after the strength.
+<br>
+ Since <a href="https://github.com/strongswan/strongswan/releases/tag/6.2.0">version 6.2.0</a>, to restrict the elliptic curves accepted for ECDSA public
+ keys in the  trust chain,  append one or more curve names or OIDs to an <code><strong>ecdsa</strong></code>
+ key type (for example <code><strong>ecdsa-p256-sha256</strong></code>, <code><strong>ecdsa-1.3.36.3.3.2.8.1.1.11-sha384</strong></code>
+ or <code><strong>ecdsa-p384-brainpoolP384r1-sha384</strong></code>). Again, without hash algorithm, this
+ does not enforce the signature scheme (i.e. curves will only be enforced if
+ ECDSA was used in the trust chain).  Multiple curves  may be specified as
+ alternatives. Names are matched case-insensitive and support the aliases
+ documented for <a href="../pki/pkiGen.html#_known_elliptic_curves" class="xref page"><code><strong>pki --gen</strong></code></a>.
+ However, hyphenated aliases like <code><strong>p-256</strong></code> cannot be used here because dashes
+ separate constraints.
+<br>
+ Unless disabled in <a href="../config/strongswanConf.html#_charon_signature_authentication_constraints" class="xref page"><code><strong>strongswan.conf</strong></code></a>
+ or explicit IKEv2 signature constraints are configured (refer to the description
+ of the <code><strong>auth</strong></code> keyword in the <a href="#_connections_conn_local"><code><strong>local</strong></code></a> section),
+ such signature schemes are also applied as constraints against IKEv2 signature
+ authentication schemes used by the remote side. This similarly applies to ECDSA
+ curve constraints, which may be specified with the <code><strong>ike:</strong></code> prefix to restrict
+ curves allowed for IKEv2 ECDSA authentication. And as with signature schemes,
+ if no such IKE-specific curve constraints are configured and not disabled
+ globally, regular curve constraints are applied to the IKEv2 authentication as
+ well.
+<br>
+ To require <code>RSASSA-PSS</code> signatures, use <code><strong>rsa/pss</strong></code> instead of <code><strong>pubkey</strong></code>
  or <code><strong>rsa</strong></code> as e.g. in <code><strong>rsa/pss-sha256</strong></code>. If <code><strong>pubkey</strong></code> or <code><strong>rsa</strong></code> constraints
  are configured <code>RSASSA-PSS*</code> signatures will only be accepted if enabled in
- <a href="../config/strongswanConf.html" class="xref page"><code><strong>strongswan.conf</strong></code></a>. To specify trust chain
- constraints for EAP-(T)TLS, append a colon to the EAP method, followed by the
- key type/size and hash algorithm as discussed above (e.g.
+ <a href="../config/strongswanConf.html#_charon_rsa_pss" class="xref page"><code><strong>strongswan.conf</strong></code></a>.
+<br>
+ To specify trust chain constraints for EAP-(T)TLS, append a colon to the EAP
+ method, followed by the key type/size and hash algorithm as discussed above (e.g.
  <code><strong>eap-tls:ecdsa-384-sha384</strong></code>). [<code>pubkey</code>]</p></td>
 </tr>
 <tr>
@@ -1666,7 +1706,9 @@ To define a single authentication round, only, the <code>&lt;suffix&gt;</code> m
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Comma separated list of certificates to accept for authentication. The certificates
  may use a relative path from the <a href="swanctlDir.html" class="xref page"><code><strong>swanctl/x509</strong></code></a>
- directory or an absolute path</p></td>
+ directory or an absolute path. Be aware that only the first end entity certificate
+ (or first certificate before <a href="https://github.com/strongswan/strongswan/releases/tag/6.2.0">version 6.2.0</a>) is loaded from a PEM-encoded
+ certificate bundle</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_connections_conn_remote_certsuffix"></a><a href="#_connections_conn_remote_certsuffix"> </a>cert&lt;suffix&gt;</p></td>
@@ -1679,7 +1721,9 @@ To define a single authentication round, only, the <code>&lt;suffix&gt;</code> m
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_connections_conn_remote_certsuffix_file"></a><a href="#_connections_conn_remote_certsuffix_file"> </a>cert&lt;suffix&gt;.file</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Absolute path to the certificate to load. Passed as-is to the daemon, so it must
- be readable by it. Configure either <code><strong>file</strong></code> or <code><strong>handle</strong></code> but not both in one
+ be readable by it. Be aware that only the first end entity certificate
+ (or first certificate before <a href="https://github.com/strongswan/strongswan/releases/tag/6.2.0">version 6.2.0</a>) is loaded from a PEM-encoded
+ certificate bundle. Configure either <code><strong>file</strong></code> or <code><strong>handle</strong></code> but not both in one
  section</p></td>
 </tr>
 <tr>
@@ -1704,7 +1748,9 @@ To define a single authentication round, only, the <code>&lt;suffix&gt;</code> m
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Comma-separated list of CA certificates to accept for authentication. The
  certificates may use a relative path from the
- <a href="swanctlDir.html" class="xref page"><code><strong>swanctl/x509ca</strong></code></a> directory or an absolute path</p></td>
+ <a href="swanctlDir.html" class="xref page"><code><strong>swanctl/x509ca</strong></code></a> directory or an absolute path.
+ Be aware that only the first CA certificate (or first certificate before
+ <a href="https://github.com/strongswan/strongswan/releases/tag/6.2.0">version 6.2.0</a>) is loaded from a PEM-encoded certificate bundle</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_connections_conn_remote_cacertsuffix"></a><a href="#_connections_conn_remote_cacertsuffix"> </a>cacert&lt;suffix&gt;</p></td>
@@ -1717,8 +1763,9 @@ To define a single authentication round, only, the <code>&lt;suffix&gt;</code> m
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_connections_conn_remote_cacertsuffix_file"></a><a href="#_connections_conn_remote_cacertsuffix_file"> </a>cacert&lt;suffix&gt;.file</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Absolute path to the certificate to load. Passed as-is to the daemon, so it must
- be readable by it. Configure either <code><strong>file</strong></code> or <strong>handle</strong> but not both in one
- section</p></td>
+ be readable by it. Be aware that only the first CA certificate (or first
+ certificate before <a href="https://github.com/strongswan/strongswan/releases/tag/6.2.0">version 6.2.0</a>) is loaded from a PEM-encoded certificate
+ bundle. Configure either <code><strong>file</strong></code> or <strong>handle</strong> but not both in one section</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_connections_conn_remote_cacertsuffix_handle"></a><a href="#_connections_conn_remote_cacertsuffix_handle"> </a>cacert&lt;suffix&gt;.handle</p></td>

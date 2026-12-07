@@ -38,7 +38,7 @@
   </nav>
 </header>
 <div class="body">
-<div class="nav-container" data-component="docs" data-version="6.1">
+<div class="nav-container" data-component="docs" data-version="6.2">
   <aside class="nav">
     <div class="panels">
 <div class="nav-panel-menu is-active" data-panel="menu">
@@ -49,7 +49,7 @@
   <li class="nav-item" data-depth="0">
 <ul class="nav-list">
   <li class="nav-item" data-depth="1">
-    <a class="nav-link" href="../news/whatsNew.html">What&#8217;s New in strongSwan 6.1</a>
+    <a class="nav-link" href="../news/whatsNew.html">What&#8217;s New in strongSwan 6.2</a>
   </li>
   <li class="nav-item" data-depth="1">
     <a class="nav-link" href="../howtos/introduction.html">Introduction to strongSwan</a>
@@ -443,6 +443,9 @@
     <a class="nav-link" href="../pki/pkiAcert.html">pki --acert</a>
   </li>
   <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pki/pkiBundle.html">pki --bundle</a>
+  </li>
+  <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../pki/pkiDn.html">pki --dn</a>
   </li>
   <li class="nav-item" data-depth="2">
@@ -806,14 +809,17 @@
 <div class="nav-panel-explore" data-panel="explore">
   <div class="context">
     <span class="title">strongSwan Docs</span>
-    <span class="version">6.1</span>
+    <span class="version">6.2</span>
   </div>
   <ul class="components">
     <li class="component is-current">
       <div class="title"><a href="../index.html">strongSwan Docs</a></div>
       <ul class="versions">
         <li class="version is-current is-latest">
-          <a href="../index.html">6.1</a>
+          <a href="../index.html">6.2</a>
+        </li>
+        <li class="version">
+          <a href="../../6.1/index.html">6.1</a>
         </li>
         <li class="version">
           <a href="../../6.0/index.html">6.0</a>
@@ -841,9 +847,10 @@
   </ul>
 </nav>
 <div class="page-versions">
-  <button class="version-menu-toggle" title="Show other versions of page">6.1</button>
+  <button class="version-menu-toggle" title="Show other versions of page">6.2</button>
   <div class="version-menu">
-    <a class="version is-current" href="strongswanConf.html">6.1</a>
+    <a class="version is-current" href="strongswanConf.html">6.2</a>
+    <a class="version" href="../../6.1/config/strongswanConf.html">6.1</a>
     <a class="version" href="../../6.0/config/strongswanConf.html">6.0</a>
     <a class="version" href="../../5.9/config/strongswanConf.html">5.9</a>
   </div>
@@ -1290,11 +1297,22 @@ options from the <code><strong>charon</strong></code> section. However,
 </thead>
 <tbody>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_accept_crls"></a><a href="#_charon_accept_crls"> </a>accept_crls</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>no</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether to accept CRLs in CERT payloads sent by the peer. Be aware that
+ enabling this option suppresses CRL fetches if a valid CRL is received. If no
+ newer CRL is cached locally already, this can allow a peer to prolong its own
+ revocation by sending a CRL that&#8217;s still valid but doesn&#8217;t list its
+ certificate. Since strongSwan doesn&#8217;t send CRLs in CERT payloads, this should
+ only be enabled if connecting to a peer that does and CRLs are strictly
+ required but no CRL distribution points are available/reachable</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_accept_private_algs"></a><a href="#_charon_accept_private_algs"> </a>accept_private_algs</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>no</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Deliberately violate the IKE standard&#8217;s requirement and allow the use of private
-algorithm identifiers, even if the peer implementation is unknown (i.e. if the
-peer doesn&#8217;t send a vendor ID via <code><strong>send_vendor_id</strong></code>)</p></td>
+ algorithm identifiers, even if the peer implementation is unknown (i.e. if the
+ peer doesn&#8217;t send a vendor ID via <code><strong>send_vendor_id</strong></code>)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_block_threshold"></a><a href="#_charon_block_threshold"> </a>block_threshold</p></td>
@@ -1473,7 +1491,34 @@ peer doesn&#8217;t send a vendor ID via <code><strong>send_vendor_id</strong></c
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_hash_and_url"></a><a href="#_charon_hash_and_url"> </a>hash_and_url</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>no</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Enable hash and URL support</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Enable hash and URL support. URLs are only accepted for fetching certificates
+ if <code>hash_and_url.allowed_urls</code> contains at least one valid prefix</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_hash_and_url_allowed_urls"></a><a href="#_charon_hash_and_url_allowed_urls"> </a>hash_and_url.allowed_urls</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Comma-separated list of URL prefixes allowed for hash and URL (each must end
+ with a slash). No URLs are accepted unless this contains at least one valid
+ prefix</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_hash_and_url_max_size"></a><a href="#_charon_hash_and_url_max_size"> </a>hash_and_url.max_size</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>20480</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Maximum certificate size in bytes accepted for hash and URL (0 for no
+ limit)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_hash_and_url_redir"></a><a href="#_charon_hash_and_url_redir"> </a>hash_and_url.redir</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Maximum number of HTTP redirects followed for hash and URL (target URIs are
+ not re-checked against allowed_urls, so only allow redirects if the allowed
+ prefixes are fully trusted)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_hash_and_url_timeout"></a><a href="#_charon_hash_and_url_timeout"> </a>hash_and_url.timeout</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>10s</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Timeout enforced when fetching certificates via hash and URL (0 to wait
+ indefinitely)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_host_resolver_max_threads"></a><a href="#_charon_host_resolver_max_threads"> </a>host_resolver.max_threads</p></td>
@@ -1856,10 +1901,10 @@ connection attempts are blocked</p></td>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_signature_authentication_constraints"></a><a href="#_charon_signature_authentication_constraints"> </a>signature_authentication_constraints</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>yes</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">If enabled, signature schemes configured in <code><strong>remote.auth</strong></code>, in addition to
- getting used as constraints against signature schemes employed in the
+<td class="tableblock halign-left valign-top"><p class="tableblock">If enabled, signature schemes configured in <code><strong>local/remote.auth</strong></code>, in addition
+ to getting used as constraints against signature schemes employed in the
  certificate chain, are also used as constraints against the signature scheme
- used by peers during IKEv2</p></td>
+ used by peers during IKEv2. The same applies for ECDSA curve constraints</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_spi_label"></a><a href="#_charon_spi_label"> </a>spi_label</p></td>
@@ -2079,13 +2124,13 @@ set lower than <code><strong>0x00000100</strong></code> (256) as SPIs between 1 
 <col style="width: 7.6923%;">
 <col style="width: 61.5385%;">
 </colgroup>
-<tbody>
+<thead>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_plugins_key"></a><a href="#_charon_plugins_key"> </a><strong>Key</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Default</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Description [Default]</strong></p></td>
+<th class="tableblock halign-left valign-top"><strong>Key</strong></th>
+<th class="tableblock halign-left valign-top"><strong>Default</strong></th>
+<th class="tableblock halign-left valign-top"><strong>Description [Default]</strong></th>
 </tr>
-</tbody>
+</thead>
 </table>
 <div class="sect3">
 <h4 id="_charon_plugins_addrblock"><a class="anchor" href="#_charon_plugins_addrblock"></a><a href="../plugins/addrblock.html" class="xref page">charon.plugins.addrblock</a></h4>
@@ -2329,9 +2374,9 @@ set lower than <code><strong>0x00000100</strong></code> (256) as SPIs between 1 
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_plugins_curl_redir"></a><a href="#_charon_plugins_curl_redir"> </a>redir</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-1</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>10</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Maximum number of redirects followed by the plugin, set to <code><strong>0</strong></code>  to disable
- following redirects, set to <code><strong>-1</strong></code> for no limit</p></td>
+ following redirects</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_plugins_curl_tls_backend"></a><a href="#_charon_plugins_curl_tls_backend"> </a>tls_backend</p></td>
@@ -3740,6 +3785,12 @@ set lower than <code><strong>0x00000100</strong></code> (256) as SPIs between 1 
 </colgroup>
 <tbody>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_plugins_revocation_allowed_urls"></a><a href="#_charon_plugins_revocation_allowed_urls"> </a>allowed_urls</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Optional comma-separated list of URL prefixes allowed when fetching
+ OCSP/CRL (each must end with a slash). If not configured, all URLs are allowed</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_plugins_revocation_enable_crl"></a><a href="#_charon_plugins_revocation_enable_crl"> </a>enable_crl</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>yes</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Whether CRL validation should be enabled</p></td>
@@ -3750,9 +3801,62 @@ set lower than <code><strong>0x00000100</strong></code> (256) as SPIs between 1 
 <td class="tableblock halign-left valign-top"><p class="tableblock">Whether OCSP validation should be enabled</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_plugins_revocation_max_size"></a><a href="#_charon_plugins_revocation_max_size"> </a>max_size</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Optional maximum size in bytes when fetching OCSP/CRL (can&#8217;t be enforced
+ for LDAP), use 0 for no limit</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_plugins_revocation_timeout"></a><a href="#_charon_plugins_revocation_timeout"> </a>timeout</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>10s</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Timeout used when fetching OCSP/CRL (0 to wait indefinitely)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_plugins_revocation_redir"></a><a href="#_charon_plugins_revocation_redir"> </a>redir</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Maximum number of redirects to follow when fetching OCSP/CRLs (0 to disable
+ following redirects). Target URIs are not re-checked against allowed_urls,
+ so consider disabling redirects when configuring <code>allowed_urls</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_plugins_revocation_crl_allowed_urls"></a><a href="#_charon_plugins_revocation_crl_allowed_urls"> </a>crl.allowed_urls</p></td>
 <td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CRL-specific URL allow list (defaults to the global value)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_plugins_revocation_crl_max_size"></a><a href="#_charon_plugins_revocation_crl_max_size"> </a>crl.max_size</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CRL-specific maximum size in bytes (defaults to the global value)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_plugins_revocation_crl_timeout"></a><a href="#_charon_plugins_revocation_crl_timeout"> </a>crl.timeout</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CRL-specific timeout (defaults to the global value)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_plugins_revocation_crl_redir"></a><a href="#_charon_plugins_revocation_crl_redir"> </a>crl.redir</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CRL-specific number of redirects (defaults to the global value)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_plugins_revocation_ocsp_allowed_urls"></a><a href="#_charon_plugins_revocation_ocsp_allowed_urls"> </a>ocsp.allowed_urls</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">OCSP-specific URL allow list (defaults to the global value)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_plugins_revocation_ocsp_max_size"></a><a href="#_charon_plugins_revocation_ocsp_max_size"> </a>ocsp.max_size</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">OCSP-specific maximum size in bytes (defaults to the global value)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_plugins_revocation_ocsp_timeout"></a><a href="#_charon_plugins_revocation_ocsp_timeout"> </a>ocsp.timeout</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">OCSP-specific timeout (defaults to the global value)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_plugins_revocation_ocsp_redir"></a><a href="#_charon_plugins_revocation_ocsp_redir"> </a>ocsp.redir</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">OCSP-specific number of redirects (defaults to the global value)</p></td>
 </tr>
 </tbody>
 </table>
@@ -4303,6 +4407,76 @@ username part</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Section to configure native systemd journal logger, very similar to the syslog
  logger as described in <a href="logging.html" class="xref page">Logging</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_charon_tkm"><a class="anchor" href="#_charon_tkm"></a>charon-tkm</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 30.7692%;">
+<col style="width: 7.6923%;">
+<col style="width: 61.5385%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_tkm_ike_socket"></a><a href="#_charon_tkm_ike_socket"> </a>ike_socket</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[&#8594;]</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Path to the socket to communicate with the TKM.
+ <code><strong>[/tmp/tkm.rpc.ike]</strong></code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_tkm_ees_socket"></a><a href="#_charon_tkm_ees_socket"> </a>ees_socket</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[&#8594;]</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Path to the TKM event socket (to deliver IPsec SA events).
+ <code><strong>[/tmp/tkm.rpc.ees]</strong></code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_tkm_ca_mapping"></a><a href="#_charon_tkm_ca_mapping"> </a>ca_mapping</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Section to define mappings from CA certificates to TKM CA context identifiers</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_tkm_ca_mapping_name"></a><a href="#_charon_tkm_ca_mapping_name"> </a>ca_mapping.&lt;name&gt;</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;name&gt; is an arbitrary name for a particular CA mapping</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_tkm_ca_mapping_name_fingerprint"></a><a href="#_charon_tkm_ca_mapping_name_fingerprint"> </a>ca_mapping.&lt;name&gt;.fingerprint</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Hex-encoded SHA-1 hash of the subjectPublicKey of the mapped CA certificate</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_tkm_ca_mapping_name_id"></a><a href="#_charon_tkm_ca_mapping_name_id"> </a>ca_mapping.&lt;name&gt;.id</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TKM CA context identifier of the mapped CA certificate</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_tkm_ke_mapping"></a><a href="#_charon_tkm_ke_mapping"> </a>ke_mapping</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Section to define mappings from IKEv2/IANA key exchange method identifiers
+ to TKM KEA context identifiers.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_tkm_proposal_mapping_ike"></a><a href="#_charon_tkm_proposal_mapping_ike"> </a>proposal_mapping.ike</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Section to define mappings from TKM IA context identifiers to IKE proposal
+ strings.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_tkm_proposal_mapping_esp"></a><a href="#_charon_tkm_proposal_mapping_esp"> </a>proposal_mapping.esp</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Section to define mappings from TKM EA context identifiers to ESP proposal
+ strings.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="_charon_tkm_sig_mapping"></a><a href="#_charon_tkm_sig_mapping"> </a>sig_mapping</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Section to define mappings from signature scheme identifiers (as ENUM name
+ defined in <code>signature_scheme_names</code>) to TKM SIGA context identifiers. Only
+ schemes whose parameters are fully determined by the scheme itself can be
+ mapped (RSA-PSS is currently not supported).</p></td>
 </tr>
 </tbody>
 </table>

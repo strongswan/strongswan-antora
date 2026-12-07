@@ -38,7 +38,7 @@
   </nav>
 </header>
 <div class="body">
-<div class="nav-container" data-component="docs" data-version="6.1">
+<div class="nav-container" data-component="docs" data-version="6.2">
   <aside class="nav">
     <div class="panels">
 <div class="nav-panel-menu is-active" data-panel="menu">
@@ -49,7 +49,7 @@
   <li class="nav-item" data-depth="0">
 <ul class="nav-list">
   <li class="nav-item" data-depth="1">
-    <a class="nav-link" href="../news/whatsNew.html">What&#8217;s New in strongSwan 6.1</a>
+    <a class="nav-link" href="../news/whatsNew.html">What&#8217;s New in strongSwan 6.2</a>
   </li>
   <li class="nav-item" data-depth="1">
     <a class="nav-link" href="../howtos/introduction.html">Introduction to strongSwan</a>
@@ -443,6 +443,9 @@
     <a class="nav-link" href="pkiAcert.html">pki --acert</a>
   </li>
   <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="pkiBundle.html">pki --bundle</a>
+  </li>
+  <li class="nav-item" data-depth="2">
     <a class="nav-link" href="pkiDn.html">pki --dn</a>
   </li>
   <li class="nav-item" data-depth="2">
@@ -806,14 +809,17 @@
 <div class="nav-panel-explore" data-panel="explore">
   <div class="context">
     <span class="title">strongSwan Docs</span>
-    <span class="version">6.1</span>
+    <span class="version">6.2</span>
   </div>
   <ul class="components">
     <li class="component is-current">
       <div class="title"><a href="../index.html">strongSwan Docs</a></div>
       <ul class="versions">
         <li class="version is-current is-latest">
-          <a href="../index.html">6.1</a>
+          <a href="../index.html">6.2</a>
+        </li>
+        <li class="version">
+          <a href="../../6.1/index.html">6.1</a>
         </li>
         <li class="version">
           <a href="../../6.0/index.html">6.0</a>
@@ -841,9 +847,10 @@
   </ul>
 </nav>
 <div class="page-versions">
-  <button class="version-menu-toggle" title="Show other versions of page">6.1</button>
+  <button class="version-menu-toggle" title="Show other versions of page">6.2</button>
   <div class="version-menu">
-    <a class="version is-current" href="pkiGen.html">6.1</a>
+    <a class="version is-current" href="pkiGen.html">6.2</a>
+    <a class="version" href="../../6.1/pki/pkiGen.html">6.1</a>
     <a class="version" href="../../6.0/pki/pkiGen.html">6.0</a>
     <a class="version" href="../../5.9/pki/pkiGen.html">5.9</a>
   </div>
@@ -861,7 +868,7 @@
 <div class="sectionbody">
 <div class="listingblock">
 <div class="content">
-<pre class="nowrap">pki --gen [--type rsa|ecdsa|ed25519|ed448] [--size bits] [--outform der|pem]
+<pre class="nowrap">pki --gen [--type &lt;key type&gt;] [--size bits] [--curve &lt;name|oid&gt;] [--outform der|pem]
           [--safe-primes] [--shares n] [--threshold l]
 
 pki --gen --help</pre>
@@ -873,29 +880,234 @@ pki --gen --help</pre>
 <h2 id="_description"><a class="anchor" href="#_description"></a>Description</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>This <a href="pki.html" class="xref page"><code><strong>pki</strong></code></a> command generates a random RSA, ECDSA or EdDSA private key.</p>
+<p>This <a href="pki.html" class="xref page"><code><strong>pki</strong></code></a> command generates a random private key.</p>
+</div>
+<div class="paragraph">
+<p>ML-DSA and composite key types, as well as the <code><strong>--curve</strong></code> option, are supported
+since <a href="https://github.com/strongswan/strongswan/releases/tag/6.2.0">version 6.2.0</a>.</p>
 </div>
 </div>
 </div>
 <div class="sect1">
 <h2 id="_options"><a class="anchor" href="#_options"></a>Options</h2>
 <div class="sectionbody">
-<div class="listingblock">
-<div class="content">
-<pre class="nowrap">--type        (-t)  type of key, default: rsa
---size        (-s)  keylength in bits, default: rsa 2048, ecdsa 384, ed25519 256, ed448 456
---safe-primes (-p)  generate rsa safe primes
---shares      (-n)  number of private rsa key shares
---threshold   (-l)  minimum number of participating rsa key shares
---outform     (-f)  encoding of generated private key, default: der
---debug       (-v)  set debug level, default: 1
---options     (-+)  read command line options from file----
---help        (-h)  show usage information</pre>
-</div>
-</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 6.6666%;">
+<col style="width: 20%;">
+<col style="width: 73.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-h</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--help</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Prints usage information and a short summary of the available options</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-v</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--debug</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Set debug level, default: <code><strong>1</strong></code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-+</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--options</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Read command line options from file</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-t</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--type</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Type of key to generate. Either <code><strong>rsa</strong></code>, <code><strong>ecdsa</strong></code>, <code><strong>ed25519</strong></code>, <code><strong>ed448</strong></code>,
+ <code><strong>mldsa44</strong></code>, <code><strong>mldsa65</strong></code>, <code><strong>mldsa87</strong></code> or one of the composite key types listed
+ below, defaults to <code><strong>rsa</strong></code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-s</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--size</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Key length in bits. Defaults to 2048 for <code><strong>rsa</strong></code> and 384 for <code><strong>ecdsa</strong></code>.  For
+ <code><strong>ecdsa</strong></code>, only three values are supported: 256, 384 and 521, which correspond
+ to the three NIST curves of that size (ignored if <code><strong>--curve</strong></code> is used)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-c</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--curve</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Elliptic curve to use for <code><strong>ecdsa</strong></code>. See below for the list of known curves.
+ Other curves may be used via OID (e.g. <code>1.3.132.0.34</code> for NIST P-384) if
+ supported by the ECDSA implementation</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-f</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--outform</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Encoding of the exported credential. Either <code><strong>der</strong></code> (ASN.1 DER) or
+ <code><strong>pem</strong></code> (Base64 PEM), defaults to <code><strong>der</strong></code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-p</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--safe-primes</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Generate RSA safe primes</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-n</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--shares</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Number of private RSA key shares</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-l</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--threshold</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Minimum number of participating RSA key shares</p></td>
+</tr>
+</tbody>
+</table>
 <div class="paragraph">
 <p>The <code>--safe-primes</code>, <code>--shares</code> and <code>--threshold</code> parameters are RSA key options
 used for threshold cryptography. They are implemented by the <code><strong>gmp</strong></code> plugin, only.</p>
+</div>
+<div class="sect2">
+<h3 id="_known_elliptic_curves"><a class="anchor" href="#_known_elliptic_curves"></a>Known Elliptic Curves</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 35.2941%;">
+<col style="width: 64.7059%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Aliases</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">p256, p-256, secp256r1, prime256v1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">256-bit NIST curve P-256 (1.2.840.10045.3.1.7)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">p384, p-384, secp384r1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">384-bit NIST curve P-384 (1.3.132.0.34)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">p521, p-521, secp521r1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">521-bit NIST curve P-521 (1.3.132.0.35)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">bp256, brainpoolP256r1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">256-bit Brainpool curve (1.3.36.3.3.2.8.1.1.7)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">bp384, brainpoolP384r1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">384-bit Brainpool curve (1.3.36.3.3.2.8.1.1.11)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">bp512, brainpoolP512r1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">512-bit Brainpool curve (1.3.36.3.3.2.8.1.1.13)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_composite_key_types"><a class="anchor" href="#_composite_key_types"></a>Composite Key Types</h3>
+<div class="paragraph">
+<p>The  following composite key types, which combine ML-DSA with a traditional
+algorithm, are supported given the required plugins are loaded.</p>
+</div>
+<div class="admonitionblock caution">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-caution" title="Caution"></i>
+</td>
+<td class="content">
+If ML-DSA is provided by the <code><strong>botan</strong></code> plugin, composite signatures
+currently can&#8217;t be used because Botan&#8217;s FFI does not support ML-DSA signatures
+with context strings.
+</td>
+</tr>
+</table>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 35.2941%;">
+<col style="width: 64.7059%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Aliases</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mldsa44+rsa2048pss, MLDSA44_RSA2048_PSS</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ML-DSA-44 with 2048-bit RSA using RSASSA-PSS</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mldsa44+rsa2048pkcs15, MLDSA44_RSA2048_PKCS15</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ML-DSA-44 with 2048-bit RSA using RSASSA-PKCS1-v1_5</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mldsa44+ed25519, MLDSA44_ED25519</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ML-DSA-44 with Ed25519</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mldsa44+ecdsa256, MLDSA44_ECDSA_P256</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ML-DSA-44 with 256-bit ECDSA using curve P-256/secp256r1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mldsa65+rsa3072pss, MLDSA65_RSA3072_PSS</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ML-DSA-65 with 3072-bit RSA using RSASSA-PSS</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mldsa65+rsa3072pkcs15, MLDSA65_RSA3072_PKCS15</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ML-DSA-65 with 3072-bit RSA using RSASSA-PKCS1-v1_5</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mldsa65+rsa4096pss, MLDSA65_RSA4096_PSS</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ML-DSA-65 with 4096-bit RSA using RSASSA-PSS</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mldsa65+rsa4096pkcs15, MLDSA65_RSA4096_PKCS15</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ML-DSA-65 with 4096-bit RSA using RSASSA-PKCS1-v1_5</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mldsa65+ecdsa256, MLDSA65_ECDSA_P256</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ML-DSA-65 with 256-bit ECDSA using curve P-256/secp256r1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mldsa65+ecdsa384, MLDSA65_ECDSA_P384</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ML-DSA-65 with 384-bit ECDSA using curve P-384/secp384r1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mldsa65+ecdsa256bp, MLDSA65_ECDSA_BPP256R1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ML-DSA-65 with 256-bit ECDSA using curve brainpoolP256r1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mldsa65+ed25519, MLDSA65_ED25519</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ML-DSA-65 with Ed25519</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mldsa87+ecdsa384, MLDSA87_ECDSA_P384</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ML-DSA-87 with 384-bit ECDSA using curve P-384/secp384r1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mldsa87+ecdsa384bp, MLDSA87_ECDSA_BPP384R1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ML-DSA-87 with 384-bit ECDSA using curve brainpoolP384r1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mldsa87+ed448, MLDSA87_ED448</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ML-DSA-87 with Ed448</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mldsa87+rsa3072pss, MLDSA87_RSA3072_PSS</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ML-DSA-87 with 3072-bit RSA using RSASSA-PSS</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mldsa87+rsa4096pss, MLDSA87_RSA4096_PSS</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ML-DSA-87 with 4096-bit RSA using RSASSA-PSS</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mldsa87+ecdsa521, MLDSA87_ECDSA_P521</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ML-DSA-87 with 521-bit ECDSA using curve P-521/secp521r1</p></td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 </div>

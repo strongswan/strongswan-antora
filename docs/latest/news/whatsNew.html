@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>What&#8217;s New in strongSwan 6.1 :: strongSwan Documentation</title>
+    <title>What&#8217;s New in strongSwan 6.2 :: strongSwan Documentation</title>
     <link rel="canonical" href="https://docs.strongswan.org/docs/latest/news/whatsNew.html">
     <link rel="prev" href="../index.html">
     <link rel="next" href="../howtos/introduction.html">
@@ -38,7 +38,7 @@
   </nav>
 </header>
 <div class="body">
-<div class="nav-container" data-component="docs" data-version="6.1">
+<div class="nav-container" data-component="docs" data-version="6.2">
   <aside class="nav">
     <div class="panels">
 <div class="nav-panel-menu is-active" data-panel="menu">
@@ -49,7 +49,7 @@
   <li class="nav-item" data-depth="0">
 <ul class="nav-list">
   <li class="nav-item is-current-page" data-depth="1">
-    <a class="nav-link" href="whatsNew.html">What&#8217;s New in strongSwan 6.1</a>
+    <a class="nav-link" href="whatsNew.html">What&#8217;s New in strongSwan 6.2</a>
   </li>
   <li class="nav-item" data-depth="1">
     <a class="nav-link" href="../howtos/introduction.html">Introduction to strongSwan</a>
@@ -443,6 +443,9 @@
     <a class="nav-link" href="../pki/pkiAcert.html">pki --acert</a>
   </li>
   <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pki/pkiBundle.html">pki --bundle</a>
+  </li>
+  <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../pki/pkiDn.html">pki --dn</a>
   </li>
   <li class="nav-item" data-depth="2">
@@ -806,14 +809,17 @@
 <div class="nav-panel-explore" data-panel="explore">
   <div class="context">
     <span class="title">strongSwan Docs</span>
-    <span class="version">6.1</span>
+    <span class="version">6.2</span>
   </div>
   <ul class="components">
     <li class="component is-current">
       <div class="title"><a href="../index.html">strongSwan Docs</a></div>
       <ul class="versions">
         <li class="version is-current is-latest">
-          <a href="../index.html">6.1</a>
+          <a href="../index.html">6.2</a>
+        </li>
+        <li class="version">
+          <a href="../../6.1/index.html">6.1</a>
         </li>
         <li class="version">
           <a href="../../6.0/index.html">6.0</a>
@@ -835,13 +841,14 @@
 <nav class="breadcrumbs" aria-label="breadcrumbs">
   <ul>
     <li><a href="../index.html">strongSwan Docs</a></li>
-    <li><a href="whatsNew.html">What&#8217;s New in strongSwan 6.1</a></li>
+    <li><a href="whatsNew.html">What&#8217;s New in strongSwan 6.2</a></li>
   </ul>
 </nav>
 <div class="page-versions">
-  <button class="version-menu-toggle" title="Show other versions of page">6.1</button>
+  <button class="version-menu-toggle" title="Show other versions of page">6.2</button>
   <div class="version-menu">
-    <a class="version is-current" href="whatsNew.html">6.1</a>
+    <a class="version is-current" href="whatsNew.html">6.2</a>
+    <a class="version" href="../../6.1/news/whatsNew.html">6.1</a>
     <a class="version" href="../../6.0/news/whatsNew.html">6.0</a>
     <a class="version is-missing" href="../../5.9/index.html">5.9</a>
   </div>
@@ -853,7 +860,7 @@
   <div class="toc-menu"></div>
 </aside>
 <article class="doc">
-<h1 class="page">What&#8217;s New in strongSwan 6.1</h1>
+<h1 class="page">What&#8217;s New in strongSwan 6.2</h1>
 <div id="preamble">
 <div class="sectionbody">
 <div class="admonitionblock tip">
@@ -872,33 +879,38 @@ changes.
 </div>
 </div>
 <div class="sect1">
-<h2 id="_ikev1_disabled_by_default"><a class="anchor" href="#_ikev1_disabled_by_default"></a>IKEv1 Disabled by Default</h2>
+<h2 id="_support_for_ml_dsa_and_composite_signature_schemes"><a class="anchor" href="#_support_for_ml_dsa_and_composite_signature_schemes"></a>Support for ML-DSA and Composite Signature Schemes</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>The <strong>IKEv1</strong> protocol is <strong>disabled by default</strong>. Support for the protocol will
-be <strong>removed completely</strong> in a future release, likely within the next year (there
-is no definitive timeline yet).</p>
+<p>Support for ML-DSA (FIPS 204) has been added for X.509 certificates and IKEv2
+public key authentication via the <code><strong>botan</strong></code> (Botan 3.14.0+ for proper private
+key support), <code><strong>ml</strong></code>, <code><strong>openssl</strong></code> (OpenSSL 3.5+, AWS-LC 5.6.0+), <code><strong>pkcs11</strong></code>, and
+<code><strong>wolfssl</strong></code> (wolfSSL 5.8.4+) plugins.</p>
 </div>
-<div class="ulist">
-<ul>
-<li>
-<p>When building, IKEv1 has to be enabled explicitly via <code><strong>--enable-ikev1</strong></code>.
-A warning about its impending removal is logged.</p>
-</li>
-<li>
-<p>In the configuration, <code><strong>version</strong></code> now defaults to <code><strong>2</strong></code>. If it is set to <code><strong>0</strong></code>
-or <code><strong>1</strong></code>, a warning is logged when the configuration is loaded.</p>
-</li>
-</ul>
-</div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="_removed_plugins"><a class="anchor" href="#_removed_plugins"></a>Removed Plugins</h2>
-<div class="sectionbody">
 <div class="paragraph">
-<p>The following plugins have been <strong>removed</strong>:</p>
+<p>Additionally, the new <code><strong>compsigs</strong></code> plugin (enabled by default) adds support for
+encoding/decoding <a href="https://datatracker.ietf.org/doc/html/rfc10073">RFC 10073</a>-style composite keys and signatures,
+where ML-DSA is combined with a traditional signature algorithm. The RFC defines
+18 combinations (see <a href="../config/proposals.html#_post_quantum_signature_algorithms" class="xref page"><strong>proposals</strong></a>
+for details). Whether a particular of these schemes is supported depends on the
+loaded plugins and whether they implement the underlying algorithms.</p>
 </div>
+<div class="admonitionblock caution">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-caution" title="Caution"></i>
+</td>
+<td class="content">
+If ML-DSA is provided by the <code><strong>botan</strong></code> plugin, composite signatures
+currently can&#8217;t be used because Botan&#8217;s FFI does not support ML-DSA signatures
+with context strings.
+</td>
+</tr>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_new_plugin"><a class="anchor" href="#_new_plugin"></a>New Plugin</h3>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 18.5185%;">
@@ -912,110 +924,101 @@ or <code><strong>1</strong></code>, a warning is logged when the configuration i
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">af-alg</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">AF_ALG crypto interface to Linux crypto API</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">android-dns</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Android-specific DNS handler</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">blowfish</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Blowfish software implementation</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">duplicheck</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Duplicate checking plugin using liveness checks</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">gcrypt</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">GNU libgcrypt crypto backend</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">keychain</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">macOS Keychain Services credential set</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">led</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">IKE activity to Linux LED subsystem interface</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">medcli</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Mediation client configuration database</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">medsrv</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Mediation server configuration database and daemon integration</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">padlock</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">VIA Padlock crypto backend</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">soup</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">libsoup-based HTTP fetcher</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">tnc-ifmap</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">TNC IF-MAP 2.0 client</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">tnccs-11</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">TNCCS 1.1 protocol implementation</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">tnccs-dynamic</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Dynamic TNCCS protocol discovery</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">smp</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">XML-based configuration and control interface</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">compsigs</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wrapper for <a href="https://datatracker.ietf.org/doc/html/rfc10073">RFC 10073</a>-style ML-DSA composite keys/signatures</p></td>
 </tr>
 </tbody>
 </table>
-<div class="paragraph">
-<p>Note that <code><strong>medcli</strong></code> and <code><strong>medsrv</strong></code> were part of a Web-based PoC and their
-removal is unrelated to the basic IKEv2 mediation extension functionality that
-may be enabled via <code><strong>--enable-mediation</strong></code>.</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_removed_components"><a class="anchor" href="#_removed_components"></a>Removed Components</h2>
+<h2 id="_pem_encoded_certificate_bundles"><a class="anchor" href="#_pem_encoded_certificate_bundles"></a>PEM-encoded Certificate Bundles</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>The following components have been <strong>removed</strong>:</p>
+<p>When the <code><strong>pem</strong></code> plugin is loaded, <a href="../features/networkManager.html" class="xref page"><code><strong>charon-nm</strong></code></a>,
+<a href="../swanctl/swanctl.html" class="xref page"><code><strong>swanctl</strong></code></a> and the <a href="../plugins/vici.html" class="xref page"><code><strong>vici</strong></code></a>
+plugin can load certificates from PEM-encoded certificate bundles. <code><strong>charon-nm</strong></code>
+loads the server certificate and all CA certificates from the file configured as
+server certificate. <code><strong>swanctl --load-creds</strong></code> loads all certificates from bundles
+found in the <a href="../swanctl/swanctlDir.html" class="xref page"><code><strong>x509ca</strong></code> and <code><strong>x509</strong></code> directories</a>.
+<code><strong>vici</strong></code> extracts the first CA or end entity certificate from a bundle in
+the <code><strong>cacerts</strong></code> or <code><strong>certs</strong></code> settings, respectively (allowing to e.g. configure
+the same bundle from which intermediate CA certificates are loaded as end
+entity certificate). The <a href="../pki/pkiBundle.html" class="xref page"><code><strong>pki --bundle</strong></code></a> command may
+be used to manipulate such files if necessary.</p>
 </div>
-<table class="tableblock frame-all grid-all stretch">
-<colgroup>
-<col style="width: 18.5185%;">
-<col style="width: 81.4815%;">
-</colgroup>
-<thead>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_fetch_restrictions"><a class="anchor" href="#_fetch_restrictions"></a>Fetch Restrictions</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>In order to accept certificates in hash-and-URL encoding with IKEv2, besides
+enabling the feature with <code><strong>charon.hash_and_url</strong></code>, it&#8217;s now also required to
+configure at least one valid URL prefix in the new
+<code><strong>charon.hash_and_url.allowed_urls</strong></code> setting (comma-separated, each must end
+with a <code>/</code>, e.g. <code><a href="https://pki.example.com/certs/" class="bare">https://pki.example.com/certs/</a></code>). Additional
+<a href="../config/strongswanConf.html#_charon_hash_and_url_max_size" class="xref page">new settings</a>
+make it possible to limit the maximum accepted size of a fetched certificate
+(defaults to 20 KiB), allow redirects (disabled by default) and adjust the
+timeout (defaults to 10s).</p>
+</div>
+<div class="paragraph">
+<p>The <code><strong>revocation</strong></code> plugin optionally supports restricting the allowed URLs for
+CRLs and OCSP responses as well (no restrictions by default). Other
+<a href="../config/strongswanConf.html#_charon_plugins_revocation" class="xref page">new settings</a> allow
+limiting the maximum size (unlimited by default), the maximum number of followed
+redirects (defaults to 5) and the timeout (defaults to 10s). The limits can be
+defined globally or separately for CRLs and OCSP responses.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_default_authentication_method"><a class="anchor" href="#_default_authentication_method"></a>Default Authentication Method</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The documented default to <code><strong>pubkey</strong></code> is now actually applied for the
+<a href="../swanctl/swanctlConf.html#_connections_conn_remote_auth" class="xref page"><code><strong>auth</strong></code> setting</a>
+in swanctl.conf/VICI. It previously defaulted to the internal <code><strong>any</strong></code>
+authentication class, which matches any authentication method the peer uses as
+long as its credentials can be validated successfully.</p>
+</div>
+<div class="admonitionblock caution">
+<table>
 <tr>
-<th class="tableblock halign-left valign-top">Component Name</th>
-<th class="tableblock halign-left valign-top">Description</th>
+<td class="icon">
+<i class="fa icon-caution" title="Caution"></i>
+</td>
+<td class="content">
+It&#8217;s recommended to always explicitly specify the authentication method
+of the remote peer in older versions.
+</td>
 </tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">charon-xpc</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">macOS client application and helper daemon (PoC)</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">libfast</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Library to implement FastCGI-based application servers with templates</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">manager</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Web-based management interface (PoC)</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">medsrv</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Mediation server web interface (PoC)</p></td>
-</tr>
-</tbody>
 </table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_updated_default_proposals"><a class="anchor" href="#_updated_default_proposals"></a>Updated Default Proposals</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The 3DES and SHA-1 algorithms have been removed from the
+<a href="../config/proposals.html#_default_proposals" class="xref page">default IKE and ESP proposals</a>.
+Also removed were the AEAD and traditional integrity algorithms with short
+ICVs (AES-GCM/CCM with 12 or 8 byte ICV, or AES-XCBC/CMAC with 12 byte ICV).
+They can still be used by explicitly configuring them in a proposal.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_reminder_ikev1_is_disabled_by_default"><a class="anchor" href="#_reminder_ikev1_is_disabled_by_default"></a>Reminder: IKEv1 is Disabled by Default</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Since <a href="https://github.com/strongswan/strongswan/releases/tag/6.1.0">version 6.1.0</a>, the <strong>IKEv1</strong> protocol is <strong>disabled by default</strong>.
+Support for the protocol will be <strong>removed completely</strong> in a future release,
+likely in the second half of 2027 (there is no definitive timeline yet).</p>
+</div>
 </div>
 </div>
 <nav class="pagination">

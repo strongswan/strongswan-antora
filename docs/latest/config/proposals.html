@@ -38,7 +38,7 @@
   </nav>
 </header>
 <div class="body">
-<div class="nav-container" data-component="docs" data-version="6.1">
+<div class="nav-container" data-component="docs" data-version="6.2">
   <aside class="nav">
     <div class="panels">
 <div class="nav-panel-menu is-active" data-panel="menu">
@@ -49,7 +49,7 @@
   <li class="nav-item" data-depth="0">
 <ul class="nav-list">
   <li class="nav-item" data-depth="1">
-    <a class="nav-link" href="../news/whatsNew.html">What&#8217;s New in strongSwan 6.1</a>
+    <a class="nav-link" href="../news/whatsNew.html">What&#8217;s New in strongSwan 6.2</a>
   </li>
   <li class="nav-item" data-depth="1">
     <a class="nav-link" href="../howtos/introduction.html">Introduction to strongSwan</a>
@@ -443,6 +443,9 @@
     <a class="nav-link" href="../pki/pkiAcert.html">pki --acert</a>
   </li>
   <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pki/pkiBundle.html">pki --bundle</a>
+  </li>
+  <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../pki/pkiDn.html">pki --dn</a>
   </li>
   <li class="nav-item" data-depth="2">
@@ -806,14 +809,17 @@
 <div class="nav-panel-explore" data-panel="explore">
   <div class="context">
     <span class="title">strongSwan Docs</span>
-    <span class="version">6.1</span>
+    <span class="version">6.2</span>
   </div>
   <ul class="components">
     <li class="component is-current">
       <div class="title"><a href="../index.html">strongSwan Docs</a></div>
       <ul class="versions">
         <li class="version is-current is-latest">
-          <a href="../index.html">6.1</a>
+          <a href="../index.html">6.2</a>
+        </li>
+        <li class="version">
+          <a href="../../6.1/index.html">6.1</a>
         </li>
         <li class="version">
           <a href="../../6.0/index.html">6.0</a>
@@ -840,9 +846,10 @@
   </ul>
 </nav>
 <div class="page-versions">
-  <button class="version-menu-toggle" title="Show other versions of page">6.1</button>
+  <button class="version-menu-toggle" title="Show other versions of page">6.2</button>
   <div class="version-menu">
-    <a class="version is-current" href="proposals.html">6.1</a>
+    <a class="version is-current" href="proposals.html">6.2</a>
+    <a class="version" href="../../6.1/config/proposals.html">6.1</a>
     <a class="version" href="../../6.0/config/proposals.html">6.0</a>
     <a class="version" href="../../5.9/config/IKEv2CipherSuites.html">5.9</a>
   </div>
@@ -2307,6 +2314,8 @@ sequence numbers).</p>
 <p>Signature algorithms <strong>are not negotiated</strong> with proposals. But some of them are
 implemented only by certain plugins.</p>
 </div>
+<div class="sect2">
+<h3 id="_traditional_signature_algorithms"><a class="anchor" href="#_traditional_signature_algorithms"></a>Traditional Signature Algorithms</h3>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 23.5294%;">
@@ -2447,6 +2456,205 @@ implemented only by certain plugins.</p>
 </tbody>
 </table>
 </div>
+<div class="sect2">
+<h3 id="_post_quantum_signature_algorithms"><a class="anchor" href="#_post_quantum_signature_algorithms"></a>Post-Quantum Signature Algorithms</h3>
+<div class="sect3">
+<h4 id="_module_lattice_based_digital_signature_algorithm_ml_dsa_fips_204"><a class="anchor" href="#_module_lattice_based_digital_signature_algorithm_ml_dsa_fips_204"></a>Module-Lattice-Based Digital Signature Algorithm (ML-DSA, FIPS 204)</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 23.5294%;">
+<col style="width: 11.7647%;">
+<col style="width: 29.4117%;">
+<col style="width: 17.647%;">
+<col style="width: 17.6472%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Algorithm</th>
+<th class="tableblock halign-left valign-top">Hash</th>
+<th class="tableblock halign-left valign-top">OID</th>
+<th class="tableblock halign-left valign-top"><a href="#ike-support">IKE</a></th>
+<th class="tableblock halign-left valign-top">Plugins</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>ML-DSA-44</strong></p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.16.840.1.101.3.4.3.17</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">x b w o</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ml</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>ML-DSA-65</strong></p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.16.840.1.101.3.4.3.18</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">x b w o</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ml</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>ML-DSA-87</strong></p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.16.840.1.101.3.4.3.19</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">x b w o</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ml</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_composite_signature_algorithms_rfc_10073"><a class="anchor" href="#_composite_signature_algorithms_rfc_10073"></a>Composite Signature Algorithms (RFC 10073)</h4>
+<div class="paragraph">
+<p>These algorithms combine ML-DSA with a traditional key/signature scheme.</p>
+</div>
+<div class="admonitionblock caution">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-caution" title="Caution"></i>
+</td>
+<td class="content">
+If ML-DSA is provided by the <code><strong>botan</strong></code> plugin, composite signatures
+currently can&#8217;t be used because Botan&#8217;s FFI does not support ML-DSA signatures
+with context strings.
+</td>
+</tr>
+</table>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 44.4444%;">
+<col style="width: 22.2222%;">
+<col style="width: 11.1111%;">
+<col style="width: 22.2223%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Algorithm</th>
+<th class="tableblock halign-left valign-top">OID</th>
+<th class="tableblock halign-left valign-top"><a href="#ike-support">IKE</a></th>
+<th class="tableblock halign-left valign-top">Plugins</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock">All of these currently require the <code><strong>compsigs</strong></code> plugin to act as a wrapper
+and handle the encoding. Whether a particular scheme is supported depends on
+the availability of the underlying algorithms.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>MLDSA44-RSA2048-PSS-SHA256</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.3.6.1.5.5.7.6.37</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">x w o</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ml, gmp, mgf1, sha2</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>MLDSA44-RSA2048-PKCS15-SHA256</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.3.6.1.5.5.7.6.38</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">x w o</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ml, gmp, sha2</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>MLDSA44-Ed25519-SHA512</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.3.6.1.5.5.7.6.39</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">x w o</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ml, curve2559, sha2</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>MLDSA44-ECDSA-P256-SHA256</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.3.6.1.5.5.7.6.40</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">x w o</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>MLDSA65-RSA3072-PSS-SHA512</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.3.6.1.5.5.7.6.41</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">x w o</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ml, gmp, mgf1, sha2</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>MLDSA65-RSA3072-PKCS15-SHA512</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.3.6.1.5.5.7.6.42</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">x w o</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ml, gmp, sha2</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>MLDSA65-RSA4096-PSS-SHA512</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.3.6.1.5.5.7.6.43</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">x w o</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ml, gmp, mgf1, sha2</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>MLDSA65-RSA4096-PKCS15-SHA512</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.3.6.1.5.5.7.6.44</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">x w o</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ml, gmp, sha2</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>MLDSA65-ECDSA-P256-SHA512</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.3.6.1.5.5.7.6.45</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">x w o</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>MLDSA65-ECDSA-P384-SHA512</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.3.6.1.5.5.7.6.46</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">x w o</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>MLDSA65-ECDSA-brainpoolP256r1-SHA512</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.3.6.1.5.5.7.6.47</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">x w o</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>MLDSA65-Ed25519-SHA512</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.3.6.1.5.5.7.6.48</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">x w o</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ml, curve25519, sha2</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>MLDSA87-ECDSA-P384-SHA512</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.3.6.1.5.5.7.6.49</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">x w o</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>MLDSA87-ECDSA-brainpoolP384r1-SHA512</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.3.6.1.5.5.7.6.50</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">x w o</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>MLDSA87-Ed448-SHAKE256</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.3.6.1.5.5.7.6.51</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">x w o</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>MLDSA87-RSA3072-PSS-SHA512</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.3.6.1.5.5.7.6.52</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">x w o</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ml, gmp, mgf1, sha2</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>MLDSA87-RSA4096-PSS-SHA512</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.3.6.1.5.5.7.6.53</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">x w o</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ml, gmp, mgf1, sha2</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>MLDSA87-ECDSA-P521-SHA512</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.3.6.1.5.5.7.6.54</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">x w o</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
 </div>
 <div class="sect1">
 <h2 id="_default_proposals"><a class="anchor" href="#_default_proposals"></a>Default Proposals</h2>
@@ -2463,9 +2671,7 @@ are used. These proposals can also be added after custom proposals via the
 <div class="paragraph">
 <p>For IKEv2, the default proposals, one with classic encryption and integrity
 algorithms, one with AEAD algorithms, include all algorithms supported by the
-loaded plugins that are not marked with <code><strong>s</strong></code> in the tables above. The exceptions
-are <code><strong>3des</strong></code>, <code><strong>sha1</strong></code> and <code><strong>prfsha1</strong></code>, which are included for interoperability
-with legacy systems.</p>
+loaded plugins that are not marked with <code><strong>s</strong></code> in the tables above.</p>
 </div>
 <div class="paragraph">
 <p>For ESP, the default proposals are hard-coded as we can&#8217;t query the Linux kernel
@@ -2473,7 +2679,7 @@ for its supported algorithms. They are as follows:</p>
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>aes128-aes192-aes256-sha256-sha284-sha512-sha1-aesxcbc-noesn
+<pre>aes128-aes192-aes256-sha256-sha284-sha512-noesn
 aes128gcm16-aes192gcm16-aes256gcm16-noesn</pre>
 </div>
 </div>
@@ -2487,7 +2693,7 @@ proposal is as follows:</p>
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>aes256-sha256-sha284-sha512-sha1-aesxcbc-noesn</pre>
+<pre>aes256-sha256-sha284-sha512-noesn</pre>
 </div>
 </div>
 </div>

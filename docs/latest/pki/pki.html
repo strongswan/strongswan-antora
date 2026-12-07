@@ -38,7 +38,7 @@
   </nav>
 </header>
 <div class="body">
-<div class="nav-container" data-component="docs" data-version="6.1">
+<div class="nav-container" data-component="docs" data-version="6.2">
   <aside class="nav">
     <div class="panels">
 <div class="nav-panel-menu is-active" data-panel="menu">
@@ -49,7 +49,7 @@
   <li class="nav-item" data-depth="0">
 <ul class="nav-list">
   <li class="nav-item" data-depth="1">
-    <a class="nav-link" href="../news/whatsNew.html">What&#8217;s New in strongSwan 6.1</a>
+    <a class="nav-link" href="../news/whatsNew.html">What&#8217;s New in strongSwan 6.2</a>
   </li>
   <li class="nav-item" data-depth="1">
     <a class="nav-link" href="../howtos/introduction.html">Introduction to strongSwan</a>
@@ -443,6 +443,9 @@
     <a class="nav-link" href="pkiAcert.html">pki --acert</a>
   </li>
   <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="pkiBundle.html">pki --bundle</a>
+  </li>
+  <li class="nav-item" data-depth="2">
     <a class="nav-link" href="pkiDn.html">pki --dn</a>
   </li>
   <li class="nav-item" data-depth="2">
@@ -806,14 +809,17 @@
 <div class="nav-panel-explore" data-panel="explore">
   <div class="context">
     <span class="title">strongSwan Docs</span>
-    <span class="version">6.1</span>
+    <span class="version">6.2</span>
   </div>
   <ul class="components">
     <li class="component is-current">
       <div class="title"><a href="../index.html">strongSwan Docs</a></div>
       <ul class="versions">
         <li class="version is-current is-latest">
-          <a href="../index.html">6.1</a>
+          <a href="../index.html">6.2</a>
+        </li>
+        <li class="version">
+          <a href="../../6.1/index.html">6.1</a>
         </li>
         <li class="version">
           <a href="../../6.0/index.html">6.0</a>
@@ -840,9 +846,10 @@
   </ul>
 </nav>
 <div class="page-versions">
-  <button class="version-menu-toggle" title="Show other versions of page">6.1</button>
+  <button class="version-menu-toggle" title="Show other versions of page">6.2</button>
   <div class="version-menu">
-    <a class="version is-current" href="pki.html">6.1</a>
+    <a class="version is-current" href="pki.html">6.2</a>
+    <a class="version" href="../../6.1/pki/pki.html">6.1</a>
     <a class="version" href="../../6.0/pki/pki.html">6.0</a>
     <a class="version" href="../../5.9/pki/pki.html">5.9</a>
   </div>
@@ -869,6 +876,7 @@ commands:
     --signcrl (-c)  issue a CRL using a CA certificate and key
     --acert   (-z)  issue an attribute certificate
     --req     (-r)  create a PKCS#10 certificate request
+    --bundle  (-b)  PEM certificate bundle functions
     --pkcs7   (-7)  PKCS#7 wrap/unwrap functions
     --pkcs12  (-u)  PKCS#12 functions
     --keyid   (-k)  calculate key identifiers of a key/certificate
@@ -922,6 +930,10 @@ server by directly accessing its internal <code><strong>certificate</strong></co
 to avoid a conflict with the short option for <code><strong>--debug</strong></code> (<code><strong>-v</strong></code>), which can be
 used globally since then.</p>
 </div>
+<div class="paragraph">
+<p>With <a href="https://github.com/strongswan/strongswan/releases/tag/6.2.0">version 6.2.0</a>, the <code><strong>--bundle</strong></code> command was added to manage PEM-encoded
+certificate bundles.</p>
+</div>
 </div>
 </div>
 <div class="sect1">
@@ -939,31 +951,31 @@ used globally since then.</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="pkiGen.html" class="xref page"><code>pki --gen</code></a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="pkiSelf.html" class="xref page"><code>pki --self</code></a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="pkiPrint.html" class="xref page"><code>pki --print</code></a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="pkiPkcs7.html" class="xref page"><code>pki --pkcs7</code></a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="pkiBundle.html" class="xref page"><code>pki --bundle</code></a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="pkiKeyid.html" class="xref page"><code>pki --keyid</code></a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="pkiIssue.html" class="xref page"><code>pki --issue</code></a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="pkiAcert.html" class="xref page"><code>pki --acert</code></a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="pkiPkcs12.html" class="xref page"><code>pki --pkcs12</code></a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="pkiPkcs7.html" class="xref page"><code>pki --pkcs7</code></a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="pkiPub.html" class="xref page"><code>pki --pub</code></a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="pkiSignCrl.html" class="xref page"><code>pki --signcrl</code></a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="pkiVerify.html" class="xref page"><code>pki --verify</code></a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="pkiDn.html" class="xref page"><code>pki --dn</code></a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="pkiPkcs12.html" class="xref page"><code>pki --pkcs12</code></a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="pkiReq.html" class="xref page"><code>pki --req</code></a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="pkiScepCa.html" class="xref page"><code>pki --scepca</code></a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="pkiScep.html" class="xref page"><code>pki --scep</code></a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="pkiOcsp.html" class="xref page"><code>pki --ocsp</code></a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="pkiDn.html" class="xref page"><code>pki --dn</code></a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="pkiEstCa.html" class="xref page"><code>pki --estca</code></a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="pkiEst.html" class="xref page"><code>pki --est</code></a></p></td>
-<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="pkiOcsp.html" class="xref page"><code>pki --ocsp</code></a></p></td>
 </tr>
 </tbody>
 </table>

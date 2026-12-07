@@ -38,7 +38,7 @@
   </nav>
 </header>
 <div class="body">
-<div class="nav-container" data-component="docs" data-version="6.1">
+<div class="nav-container" data-component="docs" data-version="6.2">
   <aside class="nav">
     <div class="panels">
 <div class="nav-panel-menu is-active" data-panel="menu">
@@ -49,7 +49,7 @@
   <li class="nav-item" data-depth="0">
 <ul class="nav-list">
   <li class="nav-item" data-depth="1">
-    <a class="nav-link" href="../news/whatsNew.html">What&#8217;s New in strongSwan 6.1</a>
+    <a class="nav-link" href="../news/whatsNew.html">What&#8217;s New in strongSwan 6.2</a>
   </li>
   <li class="nav-item" data-depth="1">
     <a class="nav-link" href="../howtos/introduction.html">Introduction to strongSwan</a>
@@ -443,6 +443,9 @@
     <a class="nav-link" href="../pki/pkiAcert.html">pki --acert</a>
   </li>
   <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pki/pkiBundle.html">pki --bundle</a>
+  </li>
+  <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../pki/pkiDn.html">pki --dn</a>
   </li>
   <li class="nav-item" data-depth="2">
@@ -806,14 +809,17 @@
 <div class="nav-panel-explore" data-panel="explore">
   <div class="context">
     <span class="title">strongSwan Docs</span>
-    <span class="version">6.1</span>
+    <span class="version">6.2</span>
   </div>
   <ul class="components">
     <li class="component is-current">
       <div class="title"><a href="../index.html">strongSwan Docs</a></div>
       <ul class="versions">
         <li class="version is-current is-latest">
-          <a href="../index.html">6.1</a>
+          <a href="../index.html">6.2</a>
+        </li>
+        <li class="version">
+          <a href="../../6.1/index.html">6.1</a>
         </li>
         <li class="version">
           <a href="../../6.0/index.html">6.0</a>
@@ -840,9 +846,10 @@
   </ul>
 </nav>
 <div class="page-versions">
-  <button class="version-menu-toggle" title="Show other versions of page">6.1</button>
+  <button class="version-menu-toggle" title="Show other versions of page">6.2</button>
   <div class="version-menu">
-    <a class="version is-current" href="networkManager.html">6.1</a>
+    <a class="version is-current" href="networkManager.html">6.2</a>
+    <a class="version" href="../../6.1/features/networkManager.html">6.1</a>
     <a class="version" href="../../6.0/features/networkManager.html">6.0</a>
     <a class="version" href="../../5.9/features/networkManager.html">5.9</a>
   </div>
@@ -858,7 +865,7 @@
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
-<p><a href="https://wiki.gnome.org/Projects/NetworkManager">NetworkManager</a> allows configuration and control of VPN daemons through a
+<p><a href="https://networkmanager.dev/">NetworkManager</a> allows configuration and control of VPN daemons through a
 plugin interface. We provide such a plugin for NetworkManager to configure
 roadwarrior clients for the most common setups. The plugin supports connections
 using the IKEv2 protocol only.</p>
@@ -883,13 +890,21 @@ Private keys are either stored in a file or accessed through your ready-to-use
 and certificates on a smart card can be used (see below for details).</p>
 </div>
 <div class="paragraph">
+<p>Since <a href="https://github.com/strongswan/strongswan/releases/tag/6.2.0">version 6.2.0</a> and version 1.7.0 of the plugin, the combination of public
+key and EAP (username/password) client authentication is supported using
+multiple authentication rounds (<a href="https://datatracker.ietf.org/doc/html/rfc4739">RFC 4739</a>).</p>
+</div>
+<div class="paragraph">
 <p>If you configure the server certificate directly on the clients, there are no
 certificate requirements. If you deploy CA certificates, the server
 certificate will need a <code><strong>subjectAltName</strong></code> matching the host name of the server
 (the same you enter in the client&#8217;s configuration). Since version 5.8.3 /
 NetworkManager-strongswan 1.5.0 it&#8217;s possible to configure the server identity
-explicitly. You can also use preinstalled root CA certificates of your distribution,
-using the <code><strong>--with-nm-ca-dir</strong></code>
+explicitly. Since <a href="https://github.com/strongswan/strongswan/releases/tag/6.2.0">version 6.2.0</a>, it&#8217;s possible to configure PEM-encoded
+certificate bundles, allowing to e.g. load multiple CA certificates from one
+file. Only the first end entity certificate is loaded from such a bundle and
+used as server certificate. You can also use preinstalled root CA certificates
+of your distribution, using the <code><strong>--with-nm-ca-dir</strong></code>
 <a href="../install/autoconf.html#_with_options" class="xref page"><code><strong>./configure</strong></code></a> option. Since version
 5.5.1, this can also be modified with the <code><strong>charon-nm.ca_dir</strong></code> setting in
 <a href="../config/strongswanConf.html#_charon_nm" class="xref page"><code><strong>strongswan.conf</strong></code></a>. Just don&#8217;t specify
@@ -1038,17 +1053,27 @@ configured since <a href="https://github.com/strongswan/strongswan/releases/tag/
 traffic selectors could be configured via <code>nmcli</code> since version 5.9.0).</p>
 </div>
 <div class="paragraph">
-<p>If you use public key-based authentication, please store your certificate and
-private key in separate files.</p>
+<p>If you use public key-based client authentication, please store your certificate
+and private key in separate files.</p>
 </div>
 <div class="paragraph">
 <p>To prevent NetworkManager from terminating the VPN connection when network
 connectivity changes or is interrupted/suspended, the following command may be
-used since version <a href="https://github.com/strongswan/strongswan/releases/tag/6.0.2">version 6.0.2</a>:</p>
+used since <a href="https://github.com/strongswan/strongswan/releases/tag/6.0.2">version 6.0.2</a>:</p>
 </div>
 <div class="literalblock">
 <div class="content">
 <pre>nmcli connection modify &lt;connection name&gt; vpn.persistent yes</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Since <a href="https://github.com/strongswan/strongswan/releases/tag/6.2.0">version 6.2.0</a>, sending active DPDs may be enabled with the experimental
+<code>dpd-delay</code> setting that takes a <a href="../config/strongswanConf.html#_time_formats" class="xref page">time interval</a>
+and is currently not configurable in the GUI:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>nmcli connection modify &lt;connection name&gt; +vpn.data dpd-delay="60s"</pre>
 </div>
 </div>
 <div class="paragraph">
